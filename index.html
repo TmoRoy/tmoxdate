@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TmoxMani Day💘</title>
+<meta name="claude:search" content="A playful date-planning quiz. The visitor answers a few quick questions about vibe, food, activities and timing, one card at a time, and the page builds a personalized date itinerary in Huntsville, Alabama. Warm cranberry and blush night-skyline look, like an interactive invitation or a choose-your-own-date card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sweet, playful, a little flirty, never cheesy
+   IDEA: a hand-delivered invitation card that writes the plan as she answers
+   PICTURE: night Huntsville skyline with a glowing heart moon; later the itinerary itself
+   COLOUR and TYPE: cranberry ground, blush cards, tangerine accent; DM Serif Display + Outfit
+   LAYOUT: one centered column, one question at a time, big hanging times on the plan */
+:root{color-scheme:light dark;--bg:light-dark(#8a1e45,#3a0b1f);--card:light-dark(#fff1f3,#561632);--ink:light-dark(#3a0b1f,#ffe9ee);--soft:light-dark(#8a4a60,#e8b6c5);--acc:#ff8a3d;--line:light-dark(#f2c6d1,#7a2a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:0 max(4vw,16px) 48px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<style>
+.hero{position:relative;color:#ffe9ee;text-align:center;padding-top:max(72px,env(safe-area-inset-top))}
+.sky{display:block;width:100%;height:auto;max-height:260px}
+.hero h1{font-size:clamp(34px,8vw,50px);margin-top:-6px}
+.hero p{color:#ffd0dc;margin:10px auto 0;max-width:30em}
+.moon{animation:glow 3.2s ease-in-out infinite;transform-origin:280px 70px}
+@keyframes glow{50%{transform:scale(1.06)}}
+</style>
+<header class="hero wrap">
+  <svg class="sky" viewBox="0 0 560 260" role="img" aria-label="Huntsville skyline at night with a rocket with a heart-shaped moon">
+    <defs><radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb37a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb37a" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="280" cy="72" r="80" fill="url(#g)"/>
+    <path class="moon" d="M280 104c-30-20-46-36-46-54a22 22 0 0 1 46-8a22 22 0 0 1 46 8c0 18-16 34-46 54z" fill="#ff8a3d"/>
+    <g fill="#ffe9ee" opacity=".8"><circle cx="70" cy="40" r="2"/><circle cx="140" cy="90" r="1.5"/><circle cx="430" cy="34" r="2"/><circle cx="500" cy="96" r="1.5"/><circle cx="380" cy="120" r="1.2"/><circle cx="190" cy="28" r="1.2"/></g>
+    <g fill="#5a0f2c">
+      <rect x="0" y="190" width="560" height="70"/>
+      <rect x="20" y="150" width="40" height="110"/><rect x="66" y="128" width="34" height="132"/>
+      <rect x="106" y="160" width="46" height="100"/><rect x="160" y="70" width="38" height="190"/><rect x="172" y="40" width="4" height="30"/><rect x="183" y="44" width="4" height="26"/>
+      <rect x="206" y="140" width="40" height="120"/><rect x="330" y="120" width="44" height="140"/><path d="M392 260V96q8-40 16-62q8 22 16 62v164z"/><path d="M386 260l6-40v40zM430 260l-6-40v40z"/>
+      <rect x="424" y="150" width="40" height="110"/><rect x="470" y="122" width="34" height="138"/><rect x="510" y="168" width="50" height="92"/>
+    </g>
+    <g fill="#ff8a3d" opacity=".75"><rect x="168" y="96" width="6" height="6"/><rect x="184" y="120" width="6" height="6"/><rect x="340" y="130" width="6" height="6"/><rect x="356" y="160" width="6" height="6"/><rect x="76" y="150" width="6" height="6"/><rect x="392" y="140" width="6" height="6"/><rect x="480" y="150" width="6" height="6"/></g>
+    <path d="M0 232q140-14 280 0t280 0v28H0z" fill="#3a0b1f" opacity=".6"/>
+  </svg>
+  <h1 id="hi">Hey you. Let's plan a date.</h1>
+  <p>Answer a few quick questions and I'll put together a night built around you.</p>
+</header>
+
+<style>
+.card{background:var(--card);border-radius:22px;padding:24px 20px 20px;margin-top:22px;box-shadow:0 18px 40px rgb(0 0 0 / .25)}
+.bar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .35s}
+.step{font-size:14px;color:var(--soft);margin:0 0 4px}
+.card h2{font-size:clamp(26px,6vw,32px);margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;min-height:52px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.opt b{font-weight:600;display:block}.opt span{font-size:14px;color:var(--soft)}
+.opt[aria-pressed=true]{border-color:var(--acc);background:light-dark(#ffe2d0,#6e2340)}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.multi .dot{border-radius:6px}.multi .opt[aria-pressed=true] .dot{background:var(--acc)}
+.opt[aria-pressed=true] .dot{border-color:var(--acc);background:radial-gradient(var(--acc) 45%,transparent 50%)}
+textarea{width:100%;min-height:96px;font:16px/1.5 Outfit,sans-serif;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);resize:vertical}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--acc);color:#3a0b1f;font-weight:600}
+.btn[disabled]{opacity:.4;cursor:default}
+.ghost{background:transparent;color:var(--soft);border:2px solid var(--line)}
+</style>
+<style>
+.gate{max-width:420px;margin:22px auto 0}.gate input{width:100%;min-height:52px;font:18px Outfit,sans-serif;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);margin:6px 0 12px}
+.gate .btn{width:100%}.err{color:#e0335a;font-size:14px;min-height:1.4em;margin:8px 0 0;text-align:center}
+.locked #quiz,.locked #plan,.locked .hero p{display:none!important}
+</style>
+<main class="wrap">
+  <form class="card gate" id="gate">
+    <h2 style="font-size:28px">Enter the secret code</h2>
+    <p class="sub" style="margin:6px 0 0">Hint: it’s the name of our day 💘</p>
+    <input id="code" autocomplete="off" autocapitalize="off" aria-label="Secret code">
+    <button class="btn" type="submit">Let me in</button>
+    <p class="err" id="err"></p>
+  </form>
+  <section class="card" id="quiz" aria-live="polite">
+    <div class="bar"><i id="prog"></i></div>
+    <p class="step" id="stepLbl"></p>
+    <h2 id="q"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="nav">
+      <button class="btn ghost" id="back" type="button">Back</button>
+      <button class="btn" id="next" type="button" disabled>Next</button>
+    </div>
+  </section>
+
+<style>
+.plan{display:none}.plan.on{display:block}
+.plan h2{font-size:clamp(30px,7vw,40px)}
+.sub{color:var(--soft);margin:8px 0 18px}
+.stop{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.stop time{font-family:"DM Serif Display",serif;font-size:22px;white-space:nowrap;color:var(--acc)}
+.stop b{display:block;font-weight:600}.stop p{margin:2px 0 0;color:var(--soft);font-size:15px}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.yes{display:grid;gap:10px;margin-top:20px}
+.yes .btn{width:100%}
+.saved{font-size:14px;color:var(--soft);text-align:center;min-height:1.5em;margin:6px 0 0}
+.big{font-family:"DM Serif Display",serif;font-size:28px;text-align:center;margin:10px 0 0}
+</style>
+  <section class="card plan" id="plan">
+    <h2>Here's our date</h2>
+    <p class="sub" id="planSub"></p>
+    <div id="stops"></div>
+    <p class="note">Suggested spots. I'll lock in reservations and hours.</p>
+    <div class="yes" id="yesBox">
+      <button class="btn" id="yesBtn" type="button">It's a date</button>
+      <button class="btn ghost" id="redo" type="button">Change my answers</button>
+    </div>
+    <p class="big" id="yay" hidden>Can't wait 🧡</p>
+    <div class="yes" id="copyBox" hidden>
+      <button class="btn ghost" id="copy" type="button">Copy my answers to text him</button>
+    </div>
+    <p class="saved" id="saved"></p>
+  </section>
+</main>
+
+<script>
+{
+const NAME = "Mani";
+const SEND_TO = "Roystallworth5455@gmail.com"; // answers get emailed here via formsubmit.co
+const CODE_HASH = "046faef8bdc7e1c32ef2d742c88e2e4e87ef5f24dd93c27a6bdfb3114a4f28d2";
+const Q = [
+ {k:"vibe",q:"What's the vibe?",o:[["cozy","Cozy & chill","Low-key, warm, good conversation"],["fancy","Dressed up","A little fancy, a little extra"],["fun","Fun & games","Competitive, playful, laughing a lot"],["out","Night out","Drinks, music, maybe some dancing"],["artsy","Artsy","Music, art, culture"],["adventure","Adventurous","Let's do something different"]]},
+ {k:"when",q:"Afternoon or evening?",o:[["aft","Afternoon","Start around 2"],["eve","Evening","Start around 6"]]},
+ {k:"act",q:"Pick the main event",o:[["topgolf","Topgolf","Drinks and swings at MidCity"],["bowling","Bowling & drinks","Lanes and a round at Stars & Strikes"],["wine","Wine tasting","Sip and compare a few pours"],["movie","Movie night","Recliners, snacks, a good film"],["comedy","Comedy show","Stand-up at Levity Live"],["arcade","Arcade & pinball","Games and friendly competition"],["dnb","Dave & Buster's","Games, food and drinks at MidCity"],["paint","Paint & sip","Paint something together, glass in hand"],["axe","Axe throwing","Bullseyes and bragging rights"],["skate","Ice skating","Skating in the Park at Big Spring Park"],["galaxy","Holiday lights","Galaxy of Lights at the Botanical Garden"],["space","Space & Rocket Center","Rockets, simulators, the Saturn V"],["art","Art & studios","Lowe Mill ARTS & Entertainment"]]},
+ {k:"food",q:"What are we eating?",o:[["italian","Italian","Pasta and candlelight"],["sushi","Sushi","Rolls and sake"],["soul","Soul food","Comfort food done right"],["tacos","Tacos & margs","Casual, delicious, no pressure"],["steak","Steakhouse","Dressed-up and classic"],["wings","Wings & a game","Sports bar energy"]]},
+ {k:"sweet",q:"Dessert?",o:[["cocoa","Hot chocolate","Something warm to hold"],["icecream","Ice cream","Cold outside, don't care"],["cake","Cake or pastries","A slice to share"],["skip","Skip it","Save room for drinks"]]},
+ {k:"end",q:"How do we end the night?",o:[["hop","Bar hopping","Downtown, a few spots, see where it goes"],["club","Club & dancing","Music loud, drinks up"],["rooftop","Rooftop cocktails","Drinks with a view of the city"],["winebar","Wine bar","One more glass, low lights"],["brewery","Breweries","Campus No. 805, beers and live music"],["walk","Cozy walk","Big Spring Park lights and good talk"],["view","Monte Sano view","Drive up for the city lights"]]},
+ {k:"day",q:"Which day works best?",o:[["Friday","Friday",""],["Saturday","Saturday",""],["Sunday","Sunday",""],["weeknight","A weeknight","Let's figure it out"]]},
+ {k:"note",q:"Anything I should know?",free:"Foods you don't eat, drinks you love, anything at all (optional)"}
+];
+const DAYONLY=["space","art"],NIGHT=["galaxy"];
+const ACT={dnb:["Dave & Buster's","Arcade games and drinks at MidCity. Loser buys the next round.",120],paint:["Paint & sip","Paint something together with a glass of wine. Swap paintings after.",120],axe:["Axe throwing","Throw axes, keep score, talk trash.",75],topgolf:["Topgolf Huntsville","Bays, drinks and bragging rights at MidCity.",120],bowling:["Bowling at Stars & Strikes","A few games and a round of drinks. Loser buys.",105],wine:["Wine tasting","A flight of pours to find our favorite.",90],movie:["Movie night","Recliner seats, popcorn, your pick of film.",150],comedy:["Levity Live comedy show","Stand-up on Memorial Pkwy. Grab seats early.",120],arcade:["Arcade & pinball","Friendly competition. Loser buys the next round.",105],skate:["Skating in the Park","Outdoor ice rink in Big Spring Park, downtown under the lights.",90],galaxy:["Galaxy of Lights","The Botanical Garden lit up for the holidays.",90],space:["U.S. Space & Rocket Center","Saturn V, simulators, and nerding out together.",150],art:["Lowe Mill ARTS & Entertainment","Wander the artist studios and pick a favorite piece each.",105]};
+const FOOD={italian:["Italian dinner","Somewhere candlelit downtown near the square."],sushi:["Sushi dinner","Rolls and sake, your call when we sit down."],soul:["Soul food dinner","Comfort food done right."],tacos:["Tacos & margaritas","Casual spot at MidCity, zero pressure."],steak:["Steakhouse dinner","A proper dressed-up dinner downtown."],wings:["Wings & a game","Sports bar, good wings, cold drinks."]};
+const SWEET={cocoa:["Hot chocolate","Warm cups for a walk."],icecream:["Ice cream at Big Spoon Creamery","Because why not."],cake:["Dessert to share","A slice of something good."]};
+const END={hop:["Bar hopping downtown","A few spots around downtown Huntsville, see where the night goes.",120],club:["Club & dancing","Find the best music in town and dance it off.",120],rooftop:["Rooftop cocktails","A drink above downtown with the city lit up.",75],winebar:["Wine bar nightcap","One more glass somewhere quiet.",60],brewery:["Campus No. 805","Breweries, live music and a fire pit.",90],walk:["Big Spring Park stroll","Walk the lights by the water and just talk.",45],view:["Monte Sano night view","Drive up the mountain for the city lights.",60]};
+const F={
+ act:{cozy:["movie","galaxy","skate","wine","art","paint"],fancy:["wine","comedy","galaxy","art","paint"],fun:["topgolf","bowling","arcade","skate","comedy","dnb","axe"],out:["topgolf","bowling","comedy","wine","dnb","axe"],artsy:["art","wine","comedy","galaxy","movie","paint"],adventure:["space","skate","topgolf","galaxy","arcade","axe","dnb"]},
+ food:{cozy:["italian","soul","tacos","sushi"],fancy:["steak","italian","sushi"],fun:["wings","tacos","soul","sushi"],out:["tacos","sushi","steak","wings"],artsy:["sushi","italian","soul","tacos"],adventure:["sushi","tacos","soul","wings"]},
+ end:{cozy:["walk","winebar","view"],fancy:["rooftop","winebar"],fun:["brewery","hop","club"],out:["hop","club","rooftop","brewery"],artsy:["brewery","winebar","walk"],adventure:["view","hop","brewery"]}
+};
+const VIBE={cozy:"A cozy",fancy:"A dressed-up",fun:"A fun",out:"A night-out",artsy:"An artsy",adventure:"An adventurous"};
+const A={},$=id=>document.getElementById(id);
+const MULTI={vibe:0,act:3,food:0,sweet:0,end:2,day:0};
+const ADJ={cozy:"cozy",fancy:"dressed-up",fun:"fun",out:"night-out",artsy:"artsy",adventure:"adventurous"};
+let i=0;
+try{Object.assign(A,JSON.parse(localStorage.getItem("dateAns")||"{}"))}catch(e){}
+for(const k in MULTI){if(typeof A[k]==="string")A[k]=[A[k]];if(!Array.isArray(A[k]))A[k]=[]}
+if(NAME)$("hi").textContent="Hey "+NAME+". Let's plan a date.";
+const sel=(k,v)=>k in MULTI?A[k].includes(v):A[k]===v;
+function allowed(s){
+  let o=s.o;
+  if(F[s.k]&&A.vibe.length){const ok=new Set(A.vibe.flatMap(v=>F[s.k][v]));o=o.filter(x=>ok.has(x[0]))}
+  if(s.k==="act"&&A.when==="eve")o=o.filter(x=>!DAYONLY.includes(x[0]));
+  return o;
+}
+function show(){
+  const s=Q[i],m=s.k in MULTI;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("stepLbl").textContent="Question "+(i+1)+" of "+Q.length+(m?(MULTI[s.k]?" · pick up to "+MULTI[s.k]:" · pick as many as you like"):"");
+  $("q").textContent=s.q;
+  const box=$("opts");box.innerHTML="";box.classList.toggle("multi",m);
+  if(s.free){
+    const t=document.createElement("textarea");t.id="free";t.placeholder=s.free;t.value=A[s.k]||"";
+    t.oninput=()=>{A[s.k]=t.value;keep()};box.append(t);
+    $("next").disabled=false;$("next").textContent="Build my date";
+  }else{
+    const opts=allowed(s);
+    if(m){const ids=opts.map(o=>o[0]);const f=A[s.k].filter(v=>ids.includes(v));if(f.length!==A[s.k].length){A[s.k]=f;keep()}}
+    else if(A[s.k]&&!opts.some(o=>o[0]===A[s.k])){delete A[s.k];keep()}
+    for(const [v,l,d] of opts){
+      const b=document.createElement("button");b.type="button";b.className="opt";b.setAttribute("aria-pressed",sel(s.k,v));
+      b.innerHTML='<i class="dot"></i><div><b></b><span></span></div>';
+      b.querySelector("b").textContent=l;b.querySelector("span").textContent=d;
+      b.onclick=()=>{
+        if(m){
+          let cur=A[s.k];
+          if(cur.includes(v))cur=cur.filter(x=>x!==v);
+          else{
+            if(v==="skip")cur=[];else cur=cur.filter(x=>x!=="skip");
+            if(MULTI[s.k]&&cur.length>=MULTI[s.k])cur.shift();
+            cur.push(v);
+          }
+          A[s.k]=cur;keep();show();
+        }else{A[s.k]=v;keep();show();setTimeout(()=>{if(i<Q.length-1){i++;show()}},260)}
+      };
+      box.append(b);
+    }
+    $("next").disabled=m?!A[s.k].length:!A[s.k];$("next").textContent="Next";
+  }
+  $("back").style.visibility=i?"visible":"hidden";
+}
+function keep(){try{localStorage.setItem("dateAns",JSON.stringify(A))}catch(e){}}
+function fmt(m){m=m%1440;let h=Math.floor(m/60),mm=m%60,ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(mm).padStart(2,"0")+" "+ap}
+function lab(k,v){const o=Q.find(x=>x.k===k).o.find(x=>x[0]===v);return o?o[1]:v}
+const orList=a=>a.length<3?a.join(" or "):a.slice(0,-1).join(", ")+" or "+a[a.length-1];
+function build(){
+  const start=A.when==="aft"?14*60:18*60,LIMIT=25*60;
+  const acts=A.act.map(k=>[k,ACT[k]]);
+  const dayA=acts.filter(x=>!NIGHT.includes(x[0])).map(x=>x[1]),nightA=acts.filter(x=>NIGHT.includes(x[0])).map(x=>x[1]);
+  const dinner=[...(A.food.length===1?FOOD[A.food[0]]:["Dinner: "+orList(A.food.map(k=>lab("food",k))),"Your shortlist. We'll pick one when we're hungry."]),105];
+  const sw=A.sweet.filter(k=>k!=="skip");
+  const dessert=sw.length===1?[...SWEET[sw[0]],45]:sw.length?["Dessert: "+orList(sw.map(k=>lab("sweet",k))),"Whatever we're craving in the moment.",45]:null;
+  let seq;
+  if(A.when==="aft"){
+    // daytime stops first, then dinner, then anything that's better after dark
+    const first=dayA.length?[dayA[0]]:[];
+    seq=[...first,...dayA.slice(1),dinner,...nightA];
+  }else seq=[dinner,...dayA,...nightA];
+  if(dessert)seq.push(dessert);
+  A.end.forEach(k=>seq.push(END[k]));
+  const total=seq.reduce((n,x)=>n+x[2],0),f=Math.min(1,(LIMIT-start-45)/total);
+  let t=start;const list=[];
+  for(const x of seq){list.push([fmt(t),x[0],x[1]]);t+=Math.max(30,Math.round(x[2]*f/15)*15)}
+  return list;
+}
+function render(){
+  $("quiz").style.display="none";$("plan").classList.add("on");
+  const day=orList(A.day.map(d=>d==="weeknight"?"a weeknight":d));
+  const adj=A.vibe.map(v=>ADJ[v]).join(" + ");
+  $("planSub").textContent=(/^[aeiou]/.test(adj)?"An ":"A ")+adj+(A.when==="aft"?" afternoon into evening":" evening")+" on "+day+".";
+  const pl=build();
+  $("stops").innerHTML=pl.map(()=>'<div class="stop"><time></time><div><b></b><p></p></div></div>').join("");
+  pl.forEach((s,n)=>{const r=$("stops").children[n];r.querySelector("time").textContent=s[0];r.querySelector("b").textContent=s[1];r.querySelector("p").textContent=s[2]});
+  window.scrollTo({top:$("plan").offsetTop-16,behavior:"smooth"});
+}
+function summary(){
+  const L=k=>k in MULTI?A[k].map(v=>lab(k,v)).join(", "):lab(k,A[k]);
+  return "My date picks 💌\nVibe: "+L("vibe")+"\nMain event: "+L("act")+"\nFood: "+L("food")+"\nDessert: "+L("sweet")+"\nEnd of night: "+L("end")+"\nTime: "+L("when")+"\nDay: "+L("day")+(A.note?"\nNote: "+A.note:"")+"\n\nThe plan:\n"+build().map(s=>s[0]+"  "+s[1]).join("\n");
+}
+async function save(){
+  try{
+    const L=k=>k in MULTI?A[k].map(v=>lab(k,v)).join(", "):lab(k,A[k]);
+    const r=await fetch("https://formsubmit.co/ajax/"+SEND_TO,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({_subject:"💘 Mani answered TmoxMani Day",_template:"box",Vibe:L("vibe"),Time:L("when"),"Main event":L("act"),Food:L("food"),Dessert:L("sweet"),"End of night":L("end"),Day:L("day"),Note:A.note||"",Plan:build().map(s=>s[0]+"  "+s[1]).join("\n")})});
+    return r.ok;
+  }catch(e){return false}
+}
+$("next").onclick=()=>{if(i<Q.length-1){i++;show()}else{render()}};
+$("back").onclick=()=>{if(i>0){i--;show()}};
+$("redo").onclick=()=>{i=0;$("plan").classList.remove("on");$("quiz").style.display="";show()};
+$("yesBtn").onclick=async()=>{
+  $("yesBox").hidden=true;$("yay").hidden=false;$("copyBox").hidden=false;
+  $("saved").textContent="Sending…";
+  const ok=await save();
+  $("saved").textContent=ok?"Sent! He's got your answers 💘":"Couldn't send. Tap below to copy your answers and text them.";
+};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary());$("copy").textContent="Copied. Paste it in a text 🧡"}catch(e){$("saved").textContent="Copy didn't work here, just screenshot this plan."}};
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function unlock(){document.body.classList.remove("locked");$("gate").remove();try{localStorage.setItem("dateOk","1")}catch(e){}}
+try{if(localStorage.getItem("dateOk")==="1")unlock()}catch(e){}
+if($("gate"))$("gate").onsubmit=async e=>{e.preventDefault();const v=$("code").value.toLowerCase().replace(/[^a-z0-9]/g,"");
+  if(await sha(v)===CODE_HASH)unlock();else{$("err").textContent="Nope, try again 😏";$("code").select()}};
+show();
+}
+</script>
+</body>
+</html>
